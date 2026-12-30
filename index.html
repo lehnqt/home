@@ -4,145 +4,322 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nguyen Le | Quantum physicist</title>
+    <meta name="description" content="Nguyen Le, Principal Quantum Scientist at Qolumbus SAS and visiting researcher at Imperial College London. Quantum control, quantum computing and quantum simulation.">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
+        :root {
+            --ink: #1c2630;
+            --muted: #56636f;
+            --leaf: #1f6544;
+            --line: #d5ddd8;
+            --rail: 190px;
+            --gap: 44px;
         }
-        .container {
-            width: 80%;
-            margin: auto;
-            overflow: hidden;
-            background: white;
-            padding: 20px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background: #fff;
+            color: var(--ink);
+            font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .page {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 64px 32px 40px;
+        }
+        .header,
+        .section {
+            display: grid;
+            grid-template-columns: var(--rail) minmax(0, 1fr);
+            column-gap: var(--gap);
         }
         .header {
-            display: flex;
             align-items: center;
-            margin-bottom: 20px;
-        }
-        .profile-pic {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 20px;
-            border: 3px solid #444;
-        }
-        .contact {
-            font-size: 0.9em;
+            padding-bottom: 44px;
         }
         .section {
-            margin-bottom: 20px;
+            border-top: 1px solid var(--line);
+            padding: 30px 0 34px;
+        }
+        .profile-pic {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 46px;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+        h2 {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.45;
+            color: var(--leaf);
+        }
+        p {
+            margin: 0 0 16px;
+        }
+        .role {
+            margin: 0;
+            font-size: 20px;
+            line-height: 1.5;
+        }
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 24px;
+            margin: 16px 0 0;
+            padding: 0;
+            list-style: none;
+            font-size: 17px;
+        }
+        .body > :last-child {
+            margin-bottom: 0;
+        }
+        ul.plain {
+            margin: 0 0 16px;
+            padding: 0;
+            list-style: none;
+        }
+        ul.plain li + li {
+            margin-top: 10px;
+        }
+        .papers li {
+            display: grid;
+            grid-template-columns: 56px minmax(0, 1fr);
+        }
+        .papers li + li {
+            margin-top: 16px;
+        }
+        .year {
+            color: var(--muted);
+            font-variant-numeric: lining-nums tabular-nums;
+        }
+        .detail {
+            display: block;
+            color: var(--muted);
+            font-size: 16px;
         }
         a {
-            color: #0073e6;
-            text-decoration: none;
+            color: var(--leaf);
+            text-decoration-line: underline;
+            text-decoration-thickness: 1px;
+            text-decoration-color: #9dbbab;
+            text-underline-offset: 3px;
         }
         a:hover {
-            text-decoration: underline;
+            text-decoration-color: currentColor;
+        }
+        a:focus-visible {
+            outline: 2px solid var(--leaf);
+            outline-offset: 3px;
+            border-radius: 2px;
         }
         .footer {
-            text-align: center;
-            padding: 10px;
-            background: #222;
-            color: white;
-            margin-top: 20px;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+        @media (max-width: 700px) {
+            body {
+                font-size: 17px;
+            }
+            .page {
+                padding: 32px 20px 28px;
+            }
+            .header,
+            .section {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 12px;
+            }
+            .header {
+                row-gap: 20px;
+                padding-bottom: 32px;
+            }
+            .profile-pic {
+                width: 132px;
+            }
+            h1 {
+                font-size: 38px;
+            }
+            .role {
+                font-size: 17px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
+    <main class="page">
+        <header class="header">
             <img src="nle.jpg" alt="Nguyen Le" class="profile-pic">
             <div>
                 <h1>Nguyen Le</h1>
-                <h2>Principal Quantum Scientist, Qolumbus SAS</h2>
-                <p class="contact">
-                    Email: <a href="mailto:nle@qolumbus.com">nle@qolumbus.com</a> | 
-                    <a href="mailto:nguyen.le@imperial.ac.uk">nguyen.le@imperial.ac.uk</a>
+                <p class="role">Principal Quantum Scientist, Qolumbus SAS</p>
+                <p class="role">Visiting Researcher, Imperial College London</p>
+                <ul class="contact">
+                    <li><a href="mailto:nle@qolumbus.com">nle@qolumbus.com</a></li>
+                    <li><a href="mailto:nguyen.le@imperial.ac.uk">nguyen.le@imperial.ac.uk</a></li>
+                    <li><a href="https://github.com/lehnqt">GitHub</a></li>
+                    <li><a href="https://www.researchgate.net/profile/Nguyen-Le-10">ResearchGate</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>About me</h2>
+            <div class="body">
+                <p>
+                    I am a quantum physicist specialising in optimal quantum control, quantum computing,
+                    and quantum simulation. I currently serve as Principal Quantum Scientist at Qolumbus SAS
+                    and as a visiting researcher in the Department of Physics at Imperial College London.
+                </p>
+                <p>
+                    I have contributed to large-scale international collaborations, authoring numerous
+                    peer-reviewed publications and patent applications in quantum computing. I have also
+                    lectured on the postgraduate course Advanced Quantum Information at Imperial College.
+                </p>
+                <p>
+                    Originally from Huế, Vietnam, I earned my BSc and PhD in Physics at the National
+                    University of Singapore before moving to the UK for postdoctoral positions at the
+                    University of Surrey and Imperial College London. I later joined Qolumbus SAS, a quantum
+                    technology start-up developing a novel quantum processing unit.
                 </p>
             </div>
-        </div>
+        </section>
 
-        <div class="section">
-            <h2>About Me</h2>
-           <p>
-      I am a quantum physicist specialising in optimal quantum control,
-      quantum computing, and quantum simulation. I currently serve as
-     Principal Quantum Scientist at Qolumbus SAS
-      and as a visiting researcher in the Department of Physics at
-    Imperial College London.
-    </p>
+        <section class="section">
+            <h2>Research interests</h2>
+            <div class="body">
+                <p>
+                    I am fascinated by the interplay between quantum many-body physics and quantum
+                    technologies. My current research focuses on using simulation and optimization
+                    techniques in many-body quantum dynamics to address problems in quantum computing,
+                    while also exploring how quantum computers can provide deeper insights into complex
+                    challenges in many-body physics.
+                </p>
+            </div>
+        </section>
 
-    <p>
-      I have contributed to large-scale international collaborations, authoring numerous peer-reviewed publications and patent
-      applications in quantum computing. I have also lectured on the postgraduate course Advanced Quantum Information at
-      Imperial College.
-    </p>
+        <section class="section">
+            <h2>Selected publications</h2>
+            <div class="body">
+                <ul class="plain papers">
+                    <li>
+                        <span class="year">2026</span>
+                        <span><a href="https://arxiv.org/abs/2611.25887">High-fidelity control of long-lived data qubits via a noisy mediator</a>
+                        <span class="detail">Preprint, arXiv:2611.25887</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2025</span>
+                        <span><a href="https://doi.org/10.1103/yrj7-tvw8">Amplitude-noise-resilient entangling gates for trapped ions</a>
+                        <span class="detail">Physical Review Applied 24, 054060</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2024</span>
+                        <span><a href="https://doi.org/10.1103/PRXQuantum.5.040346">Quantum control without quantum states</a>
+                        <span class="detail">PRX Quantum 5, 040346</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2023</span>
+                        <span><a href="https://doi.org/10.1038/s41534-022-00668-3">Scalable and robust quantum computing on qubit arrays with fixed coupling</a>
+                        <span class="detail">npj Quantum Information 9, 1</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2021</span>
+                        <span><a href="https://doi.org/10.1038/s41467-020-20534-0">The multi-photon induced Fano effect</a>
+                        <span class="detail">Nature Communications 12, 454</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2020</span>
+                        <span><a href="https://doi.org/10.1038/s41534-020-0253-9">Topological phases of a dimerized Fermi–Hubbard model for semiconductor nano-lattices</a>
+                        <span class="detail">npj Quantum Information 6, 24</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2018</span>
+                        <span><a href="https://doi.org/10.1038/s41566-018-0111-x">Giant multiphoton absorption for THz resonances in silicon hydrogenic donors</a>
+                        <span class="detail">Nature Photonics 12, 179–184</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2016</span>
+                        <span><a href="https://doi.org/10.1103/PhysRevA.93.023808">Rabi oscillation in a quantum cavity: Markovian and non-Markovian dynamics</a>
+                        <span class="detail">Physical Review A 93, 023808</span></span>
+                    </li>
+                    <li>
+                        <span class="year">2012</span>
+                        <span><a href="https://doi.org/10.1103/PhysRevA.85.052718">Micromotion in trapped atom-ion systems</a>
+                        <span class="detail">Physical Review A 85, 052718</span></span>
+                    </li>
+                </ul>
+                <p><a href="https://www.researchgate.net/profile/Nguyen-Le-10/publications">Full list of publications on ResearchGate</a></p>
+            </div>
+        </section>
 
-    <p>
-      Originally from Huế, Vietnam, I earned my BSc and PhD in Physics at the National University of Singapore before moving to the UK for postdoctoral positions at the University of Surrey and Imperial College London. I later joined Qolumbus SAS, a quantum technology start-up developing a novel quantum processing unit.
-    </p>
-        </div>
+        <section class="section">
+            <h2>Patent application</h2>
+            <div class="body">
+                <ul class="plain papers">
+                    <li>
+                        <span class="year">2023</span>
+                        <span><a href="https://patents.google.com/patent/WO2023036963A1/en">Robust quantum computing</a>
+                        <span class="detail">WO 2023/036963 A1, University of Surrey</span></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-         <div class="section">
-            <h2>Research Interest</h2>
-             <p>
-              I am fascinated by the interplay between quantum many-body physics and quantum technologies. My current research focuses on using simulation and 
-                 optimization techniques in many-body quantum dynamics to address problems in quantum computing,
-                 while also exploring how quantum computers can provide deeper insights into complex challenges in many-body physics.
-            </p>
-             
-        </div>
-        <div class="section">
-            <h2> Expertise</h2>
-            <ul>
-                <li>Quantum control, quantum computing, and quantum optics</li>
-                <li>Trapped ion systems, superconducting qubits, and spin qubits in silicon.</li>
-                <li>Analog quantum simulation of strongly correlated and topological materials.</li>
-                <li>Quantum many-body simulations with tensor networks, Lanczos methods, and GPU-accelerated computing.</li>
-                <li>Programming: Python, MATLAB, Mathematica, Tenpy, QuTiP, Qiskit.</li>
-            </ul>
-             <p>
-                I have written Matlab libraries for optimal control of quantum many-body dynamics using tensor networks, and for
-                 exact diagonalization and Hartree-Fock simulation of strongly correlated systems.
-                 The code is available on <a href="https://github.com/lehnqt" target="_blank">GitHub</a>.  
-            </p>
-        </div>
+        <section class="section">
+            <h2>Code</h2>
+            <div class="body">
+                <p>
+                    I have written MATLAB libraries for optimal control of quantum many-body dynamics using
+                    tensor networks, and for exact diagonalization and Hartree–Fock simulation of strongly
+                    correlated systems.
+                </p>
+                <ul class="plain">
+                    <li>
+                        <a href="https://github.com/lehnqt/TiQC-ToQC">TiQC-ToQC</a>
+                        <span class="detail">Implicit and optimal quantum control of many-body dynamics with tensor networks</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lehnqt/TenOpt">TenOpt</a>
+                        <span class="detail">Optimal quantum control with matrix product states</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lehnqt/Hubbard-donor-arrays">Hubbard-donor-arrays</a>
+                        <span class="detail">Exact diagonalization, GPU Lanczos and Hartree–Fock for an extended Hubbard model of donor arrays in silicon</span>
+                    </li>
+                    <li>
+                        <a href="https://github.com/lehnqt/SSHH">SSHH</a>
+                        <span class="detail">Code for the 2020 paper on the dimerized Fermi–Hubbard model</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-        <div class="section">
-            <h2>Patents & Publications</h2>
-            <ul>
-                <li><a href="https://www.patentguru.com/WO2023036963A1" target="_blank">Patent applications</a></li>
-                <li><a href="https://www.researchgate.net/profile/Nguyen-Le-10/publications" target="_blank">Publications</a></li>
-            </ul>
-        </div>
+        <section class="section">
+            <h2>Expertise</h2>
+            <div class="body">
+                <ul class="plain">
+                    <li>Quantum control, quantum computing, and quantum optics</li>
+                    <li>Trapped ion systems, superconducting qubits, and spin qubits in silicon</li>
+                    <li>Analog quantum simulation of strongly correlated and topological materials</li>
+                    <li>Quantum many-body simulations with tensor networks, Lanczos methods, and GPU-accelerated computing</li>
+                    <li>Programming: Python, MATLAB, Qiskit</li>
+                </ul>
+            </div>
+        </section>
 
-        <div class="section">
-            <h2>Selected works</h2>
-            <ul>
-                <li>Quantum control without quantum states - PRX Quantum 5, 040346 (2024).</li>
-                <li>Scalable and robust quantum computing on qubit arrays with fixed coupling, npj Quantum Information 9, 1 (2023).</li>
-                 <li>Topological phases of a dimerized Fermi-Hubbard model for semiconductor nanolattices, npj Quantum Information 6, 24 (2020).</li>
-                <li>The multi-photon induced Fano effect, Nature Communications 12, 454 (2021). </li>
-                <li>Giant multiphoton absorption for THz resonances in silicon hydrogenic donors, Nature Photonics 12,  179–184 (2018).</li>
-                <li>Rabi oscillation in a quantum cavity: Markovian and non-Markovian dynamics, PRA 93, 023808 (2016).</li>
-                <li>Micromotion in trapped atom-ion systems, PRA 85, 052718 (2012).</li>
-            </ul>
-        </div>
-
-        <div class="footer">
-            <p>&copy; 2024 Nguyen Le | GitHub Homepage</p>
-        </div>
-    </div>
+        <footer class="footer">&copy; 2026 Nguyen Le</footer>
+    </main>
 
 </body>
 </html>
